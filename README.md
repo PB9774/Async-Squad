@@ -9,7 +9,7 @@ Use Python 3.11 or 3.12 for a new environment. Run these commands from this fold
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements.txt
-.\.venv\Scripts\python -m streamlit run app.py
+.\.venv\Scripts\python -m streamlit run dashboard/app.py
 ```
 
 Open the local address printed by Streamlit. The charts work immediately. For Q&A, expand **Model settings** and choose a provider.
@@ -24,7 +24,7 @@ The first question indexes the selected PDFs. To prepare all registered reports 
 
 | File | Responsibility |
 |---|---|
-| app.py | Report selection, uploads, cited answer history, PDF page previews and both charts |
+| dashboard/app.py | Report selection, uploads, cited answer history, PDF page previews and both charts |
 | ingest.py | PDF validation, content-based identity, PyMuPDF extraction, page-aware splitting and Chroma indexing |
 | rag.py | Vector retrieval per selected report, Groq/LM Studio streaming calls, quote matching and sufficiency checks |
 | charts.py | Interprets chart requests and plots verified figures for the selected companies and periods |
