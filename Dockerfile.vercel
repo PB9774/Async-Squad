@@ -9,5 +9,6 @@ RUN python ingest.py
 ENV ASYNCSQUAD_CACHE=/tmp/asyncsquad-index \
     ASYNCSQUAD_UPLOADS=/tmp/asyncsquad-uploads \
     STREAMLIT_BROWSER_GATHER_USAGE_STATS=false
-EXPOSE 3000
-CMD ["sh", "-c", "cp -a /app/.cache /tmp/asyncsquad-index && exec streamlit run app.py --server.headless=true --server.address=0.0.0.0 --server.port=${PORT:-3000}"]
+EXPOSE 80
+
+CMD ["sh", "-c", "cp -a /app/.cache /tmp/asyncsquad-index && exec streamlit run app.py --server.headless=true --server.address=0.0.0.0 --server.port=${PORT:-80}"]
