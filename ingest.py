@@ -3,6 +3,7 @@ import hashlib
 import os
 import re
 from functools import lru_cache
+from errno import EXDEV
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
@@ -11,8 +12,8 @@ from filelock import FileLock
 
 ROOT = Path(__file__).resolve().parent
 REPORTS = ROOT / "Annual Reports"
-UPLOADS = ROOT / "uploads"
-CACHE = ROOT / ".cache"
+UPLOADS = Path(os.environ.get("ASYNCSQUAD_UPLOADS", ROOT / "uploads"))
+CACHE = Path(os.environ.get("ASYNCSQUAD_CACHE", ROOT / ".cache"))
 DEFAULTS = ["TCS.pdf", "Infosys.pdf", "HCLTECH.pdf"]
 
 
@@ -51,7 +52,12 @@ def save_upload(name, data):
         dest = folder / ((title or "Report") + ".pdf")
         for original in REPORTS.glob("*.pdf"):
             if fingerprint(original) == digest:
-                os.link(original, dest)
+                try:
+                    os.link(original, dest)
+                except OSError as error:
+                    if error.errno != EXDEV:
+                        raise
+                    break
                 return dest
         with NamedTemporaryFile(dir=folder, delete=False) as tmp:
             tmp.write(data)

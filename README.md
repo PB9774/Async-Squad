@@ -64,3 +64,7 @@ Select all three default reports and use a configured answer provider.
 
 The initial package installation could not resolve the dependency source in the restricted environment. Installation succeeded using PyPI. The local reports include filing cover pages and two-page layouts, so the comparison records use physical PDF pages. Codex implemented the app and checked the source figures, UI and local retrieval. Team member names and individual contributions must be supplied by the actual participants.
 Run the regression checks with `.\.venv\Scripts\python -m unittest -v test_app`. The provider interface tests use mocked responses and do not require a key.
+
+## Deploy on Vercel
+
+Import PB9774/Async-Squad, select main, and use the repository root. Vercel's Container runtime uses Dockerfile.vercel to launch the Streamlit server. Clear any old Python framework or build overrides on the Vercel project. Set GROQ_API_KEY in Vercel's environment settings and redeploy. The image builds the default report index in advance. Uploaded files and chat sessions are temporary on Vercel. Local LM Studio is available when running the app on your computer.
