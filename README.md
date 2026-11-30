@@ -49,19 +49,49 @@ The PDFs were already in the supplied folder. Their original download dates and 
 
 ## Demo questions
 
-Select all three default reports and use a configured answer provider.
+Select TCS, Infosys, and HCLTech in the dashboard. Use a configured answer provider for report Q&A and follow-ups.
+
+### Report Q&A
 
 | Question | Expected evidence or outcome |
 |---|---|
-| What was TCS consolidated revenue from operations in FY 2025–26? | ₹267,021 crore, TCS PDF p. 36 |
-| What was Infosys consolidated revenue from operations in FY 2025–26? | ₹178,650 crore, Infosys PDF p. 288 |
-| What was HCLTech consolidated revenue from operations in FY 2025–26? | ₹130,144 crore, HCLTECH PDF p. 138 |
-| What exact closing share price will TCS have on 31 March 2035? | Insufficient information |
-| What is the password to the judges' private demo account? | Insufficient information |
+| What was TCS’s consolidated revenue from operations in FY 2025–26? Cite the PDF page. | ₹267,021 crore, TCS PDF p. 36 |
+| What was Infosys’s consolidated revenue from operations in FY 2025–26? Cite the PDF page. | ₹178,650 crore, Infosys PDF p. 288 |
+| What was HCLTech’s consolidated revenue from operations in FY 2025–26? Cite the PDF page. | ₹130,144 crore, HCLTECH PDF p. 138 |
+
+### Charts
+
+- Show a bar chart comparing consolidated revenue for all three companies in FY 2026.
+- Show a pie chart of FY 2026 revenue for the selected companies.
+- Plot Infosys revenue as a line chart for FY 2025 and FY 2026.
+- Show a bar chart of year-on-year revenue growth for FY 2026.
+
+### Follow-up questions
+
+Paste these in order in the same chat.
+
+1. What was Infosys’s consolidated revenue from operations in FY 2025–26?
+2. What about the previous fiscal year?
+3. What was TCS’s for that same year?
+
+### Refusal checks
+
+These should return “Not found in the reports.”
+
+- What did the Infosys CEO say in a private conversation yesterday about next year’s hiring plans?
+- What exact closing share price will TCS have on 31 March 2035?
+
+## Team contributions
+
+- **Chatenya** worked with Piyush on AI integration in the RAG pipeline. Their shared work connected report retrieval to the language model. It supported answers grounded in the annual reports.
+- **Piyush** worked with Chatenya on AI integration in the RAG pipeline. Their shared work integrated model responses into the report question-answering flow. It supported answers with report citations.
+- **Aman** handled frontend development. He implemented the company comparison features. He also handled AI analytics.
+- **Mohit** supplied the project data. He provided the companies’ annual reports. These reports served as the source material for comparison and question answering.
+- **Anshul** handled the bonus features. He also took care of deployment. His deployment work covered hosting the app on Vercel.
 
 ## Development record
 
-The initial package installation could not resolve the dependency source in the restricted environment. Installation succeeded using PyPI. The local reports include filing cover pages and two-page layouts, so the comparison records use physical PDF pages. Codex implemented the app and checked the source figures, UI and local retrieval. Team member names and individual contributions must be supplied by the actual participants.
+The initial package installation could not resolve the dependency source in the restricted environment. Installation succeeded using PyPI. The local reports include filing cover pages and two-page layouts, so the comparison records use physical PDF pages. Codex implemented the app and checked the source figures, UI and local retrieval.
 Run the regression checks with `.\.venv\Scripts\python -m unittest -v test_app`. The provider interface tests use mocked responses and do not require a key.
 
 ## Deploy on Vercel
