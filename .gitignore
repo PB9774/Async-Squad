@@ -4,3 +4,5 @@ uploads/
 __pycache__/
 .env
 .streamlit/secrets.toml
+
+/Annual Reports/coforge.pdf

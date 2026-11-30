@@ -46,7 +46,6 @@ The PDFs were already in the supplied folder. Their original download dates and 
 | Infosys Integrated Annual Report | 2025–26 | [Infosys](https://www.infosys.com/investors/reports-filings/annual-report/annual-reports/ar-2025-26.html) | 288 |
 | HCL Technologies Annual Report | 2025–26 | [HCLTech](https://www.hcltech.com/investor-relations/annual-report) | 138 |
 
-The supplied Coforge report can be added through Upload. Its optional verified record uses PDF page 136, converted from INR million to crore by dividing by ten.
 
 ## Demo questions
 
