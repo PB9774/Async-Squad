@@ -1,4 +1,4 @@
-"""Streamlit entry point. Run with python -m streamlit run app.py."""
+"""Streamlit entry point. Run with python -m streamlit run streamlit_app.py."""
 import os
 from pathlib import Path
 
