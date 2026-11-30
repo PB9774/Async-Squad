@@ -1,0 +1,10 @@
+# Implementation report
+
+Async Squad compares the consolidated revenue of listed Indian IT firms and lets a reader ask questions about selected annual reports. Its dashboard opens with TCS, Infosys and HCLTech. Requested charts use verified annual figures and appear inside the conversation. Revenue growth is calculated from those two figures. A reader can inspect the exact source page, upload a different report and switch the question scope using three selectors.
+
+The implementation uses Python, Streamlit, pandas and Plotly. PyMuPDF extracts text blocks and tables. LangChain splits prose within each physical PDF page. ChromaDB stores chunk text, page metadata and local MiniLM vectors. Groq and LM Studio stream evidence-selection responses. Parsing assumes machine-readable PDFs. Comparable chart entries require consolidated figures in crore for fiscal years ending in March. Dense retrieval can miss disclosures, and complex layouts can disrupt table reading order.
+
+Five decisions shape the implementation. First, each verified chart record identifies the precise PDF by content hash. Second, every prose chunk belongs to one page. Third, table rows keep available column headings. Fourth, retrieval takes candidates from each selected company so a long report cannot displace all evidence from another. Fifth, answers use matched excerpts and undergo a separate sufficiency check before display. A failed model request is reported separately from insufficient evidence.
+
+Codex assisted with implementation, document inspection and verification. Prior work consists of the named open-source libraries and the companies' published reports. The source register and example questions are in the README. An initial dependency installation failed in the restricted environment and was retried against PyPI. The supplied filing copies contain cover sheets, making printed page numbers unreliable for navigation. The dashboard therefore opens physical PDF pages directly. Uploaded reports remain eligible for questions independently of whether anyone has verified their chart figures.
+Readers can independently verify every citation.
