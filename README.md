@@ -84,7 +84,6 @@ These should return “Not found in the reports.”
 ## Team contributions
 
 - **Chatenya** worked with Piyush on AI integration in the RAG pipeline. Their shared work connected report retrieval to the language model. It supported answers grounded in the annual reports.
-- **Piyush** worked with Chatenya on AI integration in the RAG pipeline. Their shared work integrated model responses into the report question-answering flow. It supported answers with report citations.
 - **Aman** handled frontend development. He implemented the company comparison features. He also handled AI analytics.
 - **Mohit** supplied the project data. He provided the companies’ annual reports. These reports served as the source material for comparison and question answering.
 - **Anshul** handled the bonus features. He also took care of deployment. His deployment work covered hosting the app on Vercel.
